@@ -1,12 +1,4 @@
-<h1 align="center">
-<a href="https://notes.zaironjacobs.com/" target="_blank">NOTES</a>
-</h1>
-<br>
-<div align="center">
-<img alt="notes" src="https://i.imgur.com/rkZMf9G.png" width="85%">
-<br/><br/>
-<img alt="notes" src="https://i.imgur.com/qt9pl8b.png" width="85%">
-</div>
+# Notes
 
 ## Dependencies
 
