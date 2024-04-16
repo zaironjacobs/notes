@@ -1,5 +1,12 @@
 # Notes
 
+<div>
+    <img alt="notes" src="https://i.imgur.com/rkZMf9G.png" width="85%">
+    <br/>
+    <br/>
+    <img alt="notes" src="https://i.imgur.com/qt9pl8b.png" width="85%">
+</div>
+
 ## Dependencies
 
 - [Node.js >= 14](https://nodejs.org)
