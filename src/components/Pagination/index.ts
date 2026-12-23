@@ -1,1 +1,1 @@
-export { Pagination } from './Pagination'
+export { Pagination } from '@/components/Pagination/Pagination'

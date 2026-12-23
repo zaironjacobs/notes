@@ -1,9 +1,9 @@
 import styled from 'styled-components'
-import { theme } from '@theme'
+import { theme } from '@/theme'
 
 export const Button = styled.button`
     position: absolute;
-    left: 25px;
+    left: 1.5rem;
     display: flex;
     flex-direction: column;
     justify-content: space-around;
@@ -24,7 +24,7 @@ export const Span = styled.span`
     width: 2rem;
     height: 0.25rem;
     background-color: ${theme.colors.white};
-    border-radius: 10px;
+    border-radius: 0.6rem;
     transition: all 0.3s linear;
     position: relative;
     transform-origin: 1px;

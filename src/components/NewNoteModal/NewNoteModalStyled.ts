@@ -1,5 +1,5 @@
 import styled from 'styled-components'
-import { theme } from '@theme'
+import { theme } from '@/theme'
 
 export const Overlay = styled.div`
     position: fixed;
@@ -22,11 +22,11 @@ export const Modal = styled.div`
     align-items: center;
     flex-direction: column;
     position: absolute;
-    padding: 20px;
-    max-width: 325px;
+    padding: 1.125rem;
+    max-width: 20rem;
     width: 100%;
     height: auto;
-    border-radius: 20px;
+    border-radius: 1.125rem;
     font-weight: 500;
     background: white;
     z-index: 9999;
@@ -34,7 +34,7 @@ export const Modal = styled.div`
 
 export const Title = styled.h3`
     text-align: center;
-    margin-bottom: 15px;
+    margin-bottom: 1rem;
     width: 100%;
 `
 
@@ -45,10 +45,10 @@ export const Form = styled.form`
 `
 
 export const Input = styled.input`
-    box-shadow: rgba(0, 0, 0, 0.07) 0 2px 4px 0 inset;
+    box-shadow: rgba(0, 0, 0, 0.07) 0 0.125rem 0.25rem 0 inset;
     border: 1px solid ${theme.colors.grayLight};
     border-radius: ${theme.borderRadius};
-    padding: 10px;
+    padding: 0.5rem;
     margin-bottom: 0.5rem;
     width: 100%;
 `
@@ -59,5 +59,5 @@ export const InputWrapper = styled.div`
 
 export const InputError = styled.p`
     color: ${theme.colors.redLight};
-    font-size: 14px;
+    font-size: 0.8rem;
 `

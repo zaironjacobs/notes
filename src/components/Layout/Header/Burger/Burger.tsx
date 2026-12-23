@@ -1,4 +1,4 @@
-import { Button, Span } from '@components/Layout/Header/Burger/BurgerStyled'
+import { Button, Span } from '@/components/Layout/Header/Burger/BurgerStyled'
 import { Dispatch, SetStateAction } from 'react'
 
 interface IBurgerProps {

@@ -35,11 +35,6 @@ export const theme = {
 
     borderRadius: '5px',
 
-    fonts: {
-        audiowide: 'Audiowide',
-        openSans: 'Open Sans',
-    },
-
     header: {
         mobileHeight: '65px',
         height: '75px',

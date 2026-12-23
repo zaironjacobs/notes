@@ -6,14 +6,14 @@ import {
     Modal,
     Overlay,
     Title,
-} from '@components/NewNoteModal/NewNoteModalStyled'
-import React, { useEffect, useRef, useState } from 'react'
+} from '@/components/NewNoteModal/NewNoteModalStyled'
+import React, { useEffect, useRef } from 'react'
 import * as yup from 'yup'
-import { useOnClickOutside } from '@hooks/use-on-click-outside'
+import { useOnClickOutside } from '@/hooks/use-on-click-outside'
 import { useForm } from 'react-hook-form'
 import { yupResolver } from '@hookform/resolvers/yup'
-import { Button } from '@components/Button'
-import { INoteCreate } from '@interfaces'
+import { Button } from '@/components/Button'
+import { INoteCreate } from '@/interfaces/api/note'
 
 const schema = yup.object().shape({
     name: yup.string().required('Required'),
@@ -26,7 +26,6 @@ interface IPopupNewNote {
 }
 
 export const NewNoteModal = ({ createNote, closeModal }: IPopupNewNote) => {
-    const [error, setError] = useState<string>(undefined as any)
     const modal = useRef<HTMLDivElement>(null)
 
     useOnClickOutside([modal], () => closeModal())
@@ -46,7 +45,7 @@ export const NewNoteModal = ({ createNote, closeModal }: IPopupNewNote) => {
     }, [setFocus])
 
     async function onSubmitForm(noteCreate: INoteCreate) {
-        await createNote(noteCreate)
+        createNote(noteCreate)
         closeModal()
     }
 

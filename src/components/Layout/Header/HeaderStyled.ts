@@ -1,5 +1,5 @@
 import styled from 'styled-components'
-import { theme } from '@theme'
+import { theme } from '@/theme'
 
 export const Content = styled.header`
     display: flex;
@@ -8,13 +8,13 @@ export const Content = styled.header`
     width: 100%;
     height: ${theme.header.mobileHeight};
     background-color: ${theme.colors.blueNormal};
-    padding: 0 15px 0 15px;
+    padding: 0 1rem 0 1rem;
 `
 
-export const Logo = styled.a`
-    font-family: ${theme.fonts.audiowide}, sans-serif;
+export const Logo = styled.span`
     color: ${theme.colors.white};
-    font-size: 24px;
+    font-family: 'Audiowide', serif;
+    font-size: 1.5rem;
     font-weight: 400;
     text-transform: uppercase;
     letter-spacing: 3px;
@@ -25,6 +25,6 @@ export const Logo = styled.a`
     }
 
     ${theme.media.md} {
-        font-size: 32px;
+        font-size: 2rem;
     }
 `

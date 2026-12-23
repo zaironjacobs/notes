@@ -1,6 +1,7 @@
 import styled from 'styled-components'
-import { theme } from '@theme'
+import { theme } from '@/theme'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import Link from 'next/link'
 
 export const Content = styled.footer`
     display: flex;
@@ -11,27 +12,25 @@ export const Content = styled.footer`
     height: ${theme.footer.mobileHeight};
     background-color: ${theme.colors.white};
     border-top: 1px solid ${theme.colors.grayLight};
-    padding: 15px 15px 15px 15px;
+    padding: 1rem;
 `
 
 export const GitHubIconWrapper = styled.div`
-    margin-bottom: 10px;
+    margin-bottom: 0.6rem;
 `
 
 export const GitHubIcon = styled(FontAwesomeIcon)`
     color: ${theme.colors.grayDark};
-    font-size: 25px;
-    transition: 0.3s;
+    font-size: 1.5rem;
 
     :hover {
         color: ${theme.colors.blueLight};
     }
 `
 
-export const BuiltBy = styled.a`
+export const BuiltByLink = styled(Link)`
     color: ${theme.colors.grayDark};
     cursor: pointer;
-    transition: 0.3s;
 
     :hover {
         color: ${theme.colors.blueLight};

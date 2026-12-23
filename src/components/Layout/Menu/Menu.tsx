@@ -1,10 +1,19 @@
-import { Content, LogoText, LogoWrapper, MenuLi, MenuLiA, MenuUl, Overlay } from '@components/Layout/Menu/MenuStyled'
+import {
+    Content,
+    InitialsText,
+    InitialsWrapper,
+    MenuLi,
+    MenuLiDiv,
+    MenuUl,
+    Overlay,
+} from '@/components/Layout/Menu/MenuStyled'
 import Link from 'next/link'
-import { useRouter } from 'next/router'
-import { useOnClickOutside } from '@hooks/use-on-click-outside'
-import { Dispatch, SetStateAction, useContext, useEffect, useRef, useState } from 'react'
-import { logout } from '@services/api'
-import { UserContext } from '@contexts/User'
+import { useOnClickOutside } from '@/hooks/use-on-click-outside'
+import { Dispatch, SetStateAction, useMemo, useRef } from 'react'
+import { logout } from '@/services/api/auth'
+import { useUser } from '@/providers/user'
+import { useRouter } from 'next/navigation'
+import { Path } from '@/constants/path'
 
 interface IMenuProps {
     menuOpen: boolean
@@ -13,62 +22,60 @@ interface IMenuProps {
 
 export const Menu = ({ menuOpen, setMenuOpen }: IMenuProps) => {
     const router = useRouter()
-    const menuNode = useRef<any>(undefined as any)
+    const menuNode = useRef<HTMLElement | null>(null)
     useOnClickOutside([menuNode], () => setMenuOpen(false))
-    const [initials, setInitials] = useState<string>('You')
-    const user = useContext(UserContext)
+    const { user, setUser } = useUser()
 
-    useEffect(() => {
-        if (!user) return
-        setInitials(user.firstName.charAt(0).toUpperCase() + user.lastName.charAt(0).toUpperCase())
+    const initials = useMemo(() => {
+        if (user && user.firstName && user.firstName) {
+            return user.firstName.charAt(0).toUpperCase() + user.lastName.charAt(0).toUpperCase()
+        } else {
+            return 'You'
+        }
     }, [user])
 
-    // Close menu
     function closeMenu() {
         setMenuOpen(false)
     }
 
-    // Logout
     async function onLogoutClick() {
         closeMenu()
         await logout()
-            .then(() => router.push('/login').then())
-            .catch(() => {})
+        if (setUser) setUser(undefined)
+        router.push(Path.LOGIN)
     }
 
     return (
         <>
             <Content menuOpen={menuOpen} ref={menuNode}>
-                <LogoWrapper>
-                    <Link href={'/notes'}>
-                        <LogoText>
-                            <span onClick={closeMenu}>{initials}</span>
-                        </LogoText>
-                    </Link>
-                </LogoWrapper>
+                <InitialsWrapper>
+                    <InitialsText>
+                        <span>{initials}</span>
+                    </InitialsText>
+                </InitialsWrapper>
                 <MenuUl>
                     {user && (
                         <>
                             <MenuLi onClick={closeMenu}>
-                                <Link href={'/notes'}>
-                                    <MenuLiA>My notes</MenuLiA>
+                                <Link href={Path.NOTES}>
+                                    <MenuLiDiv>My notes</MenuLiDiv>
                                 </Link>
                             </MenuLi>
                             <MenuLi onClick={async () => await onLogoutClick()}>
-                                <MenuLiA>Logout</MenuLiA>
+                                <MenuLiDiv>Logout</MenuLiDiv>
                             </MenuLi>
                         </>
                     )}
                     {!user && (
                         <>
                             <MenuLi onClick={closeMenu}>
-                                <Link href={'/login'}>
-                                    <MenuLiA>Login</MenuLiA>
+                                <Link href={Path.LOGIN}>
+                                    <MenuLiDiv>Login</MenuLiDiv>
                                 </Link>
                             </MenuLi>
                             <MenuLi onClick={closeMenu}>
-                                <Link href={'/sign-up'}>
-                                    <MenuLiA>Sign Up</MenuLiA>
+                                <Link href={Path.SIGN_UP}>
+                                    <MenuLiDiv>Sign Up</MenuLiDiv>
                                 </Link>
                             </MenuLi>
                         </>

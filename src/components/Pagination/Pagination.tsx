@@ -1,4 +1,4 @@
-import { BoxInner, BoxNext, BoxPrevious, Wrapper } from '@components/Pagination/PaginationStyled'
+import { BoxInner, BoxNext, BoxPrevious, DivWrapper } from '@/components/Pagination/PaginationStyled'
 import React, { Dispatch, SetStateAction } from 'react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faGreaterThan, faLessThan } from '@fortawesome/free-solid-svg-icons'
@@ -19,7 +19,7 @@ export const Pagination = ({ currentPage, totalPages, setCurrentPage }: IPaginat
     const nextIsEnabled = !Boolean(currentPage === totalPages)
 
     // Create pagination boxes
-    let boxes: IPaginationBox[] = []
+    const boxes: IPaginationBox[] = []
     for (let index = 0; index < 9; index++) {
         boxes[index] = {
             page: null,
@@ -30,7 +30,7 @@ export const Pagination = ({ currentPage, totalPages, setCurrentPage }: IPaginat
     // No pages
     if (totalPages < 1 || currentPage > totalPages) {
         return (
-            <Wrapper>
+            <DivWrapper>
                 <BoxPrevious backIsEnabled={false}>
                     <FontAwesomeIcon icon={faLessThan} />
                 </BoxPrevious>
@@ -40,7 +40,7 @@ export const Pagination = ({ currentPage, totalPages, setCurrentPage }: IPaginat
                 <BoxNext nextIsEnabled={false}>
                     <FontAwesomeIcon icon={faGreaterThan} />
                 </BoxNext>
-            </Wrapper>
+            </DivWrapper>
         )
     }
 
@@ -139,7 +139,7 @@ export const Pagination = ({ currentPage, totalPages, setCurrentPage }: IPaginat
     }
 
     return (
-        <Wrapper>
+        <DivWrapper>
             <BoxPrevious backIsEnabled={backIsEnabled} onClick={goToPrevious}>
                 <FontAwesomeIcon icon={faLessThan} />
             </BoxPrevious>
@@ -203,6 +203,6 @@ export const Pagination = ({ currentPage, totalPages, setCurrentPage }: IPaginat
             <BoxNext nextIsEnabled={nextIsEnabled} onClick={goToNext}>
                 <FontAwesomeIcon icon={faGreaterThan} />
             </BoxNext>
-        </Wrapper>
+        </DivWrapper>
     )
 }

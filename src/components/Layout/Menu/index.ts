@@ -1,1 +1,1 @@
-export { Menu } from '@components/Layout/Menu/Menu'
+export { Menu } from '@/components/Layout/Menu/Menu'

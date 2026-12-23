@@ -1,5 +1,5 @@
 import styled from 'styled-components'
-import { theme } from '@theme'
+import { theme } from '@/theme'
 
 interface IContentProps {
     menuOpen: boolean
@@ -14,34 +14,33 @@ export const Content = styled.nav<IContentProps>`
     display: flex;
     flex-direction: column;
     height: 100vh;
-    max-width: 200px;
+    max-width: 12.5rem;
     width: 100%;
     background-color: ${theme.colors.blueNormal};
-    box-shadow: ${({ menuOpen }) => (menuOpen ? 'rgba(0, 0, 0, 0.15) 0 5px 15px;' : 'rgba(0, 0, 0, 0) 0 5px 15px;')};
+    box-shadow: ${({ menuOpen }) => (menuOpen ? 'rgba(0, 0, 0, 0.15) 0 0.3rem 1rem;' : 'rgba(0, 0, 0, 0) 0 0.3rem 1rem;')};
     transition: transform 0.3s ease-in-out;
     transform: ${({ menuOpen }) => (menuOpen ? 'translateX(0)' : 'translateX(-100%)')};
     z-index: 999999999;
 
     ${theme.media.md} {
-        max-width: 300px;
+        max-width: 18.75rem;
     }
 `
 
-export const LogoWrapper = styled.div`
-    height: 75px;
-    margin-left: 30px;
-    margin-top: 35px;
+export const InitialsWrapper = styled.div`
+    height: 4.6rem;
+    margin-left: 1.8rem;
+    margin-top: 2rem;
     width: fit-content;
-    cursor: pointer;
 `
 
-export const LogoText = styled.a`
+export const InitialsText = styled.div`
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 65px;
-    width: 65px;
-    font-size: 20px;
+    height: 4rem;
+    width: 4rem;
+    font-size: 1.25rem;
     font-weight: 500;
     color: ${theme.colors.white};
     background-color: ${theme.colors.blueLight};
@@ -50,26 +49,26 @@ export const LogoText = styled.a`
     text-decoration: unset;
 
     ${theme.media.md} {
-        font-size: 32px;
-        height: 85px;
-        width: 85px;
+        font-size: 2rem;
+        height: 5.3rem;
+        width: 5.3rem;
     }
 `
 
 export const MenuUl = styled.ul`
     list-style-type: none;
-    margin: 0 0 0 30px;
-    padding: 30px 0 0 0;
+    margin: 0 0 0 1.8rem;
+    padding: 1.8rem 0 0 0;
 
     ${theme.media.md} {
-        padding: 45px 0 0 0;
+        padding: 2.8rem 0 0 0;
     }
 `
 
 export const MenuLi = styled.li`
-    margin-bottom: 25px;
+    margin-bottom: 1.5rem;
     color: ${theme.colors.white};
-    font-size: 24px;
+    font-size: 1.5rem;
     font-weight: 400;
     width: fit-content;
     cursor: pointer;
@@ -79,14 +78,14 @@ export const MenuLi = styled.li`
     }
 `
 
-export const MenuLiA = styled.a`
+export const MenuLiDiv = styled.div`
     color: ${theme.colors.white};
-    font-size: 24px;
+    font-size: 1.5rem;
     font-weight: 400;
     text-decoration: none;
 
     ${theme.media.md} {
-        font-size: 30px;
+        font-size: 1.8rem;
     }
 `
 

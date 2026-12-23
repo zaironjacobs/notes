@@ -1,5 +1,5 @@
 import styled from 'styled-components'
-import { theme } from '@theme'
+import { theme } from '@/theme'
 
 interface IBoxFirstProps {
     backIsEnabled: boolean
@@ -14,13 +14,13 @@ interface IBoxInnerProps {
     isNaN: boolean
 }
 
-export const Wrapper = styled.nav`
+export const DivWrapper = styled.nav`
     display: flex;
     justify-content: center;
-    margin: 35px 0 35px 0;
+    margin: 2rem 0 2rem 0;
 
     * {
-        margin: 0 5px 0 5px;
+        margin: 0 0.3rem 0 0.3rem;
     }
 `
 
@@ -28,20 +28,20 @@ export const Box = styled.div`
     display: flex;
     justify-content: center;
     align-items: center;
-    width: 35px;
-    height: 35px;
+    width: 2rem;
+    height: 2rem;
     background-color: ${theme.colors.grayLighter};
-    font-size: 16px;
-    border-radius: 5px;
+    font-size: 1rem;
+    border-radius: 0.3rem;
 
     ${theme.media.sm} {
-        width: 45px;
-        height: 45px;
+        width: 2.8rem;
+        height: 2.8rem;
     }
 `
 
 export const BoxPrevious = styled(Box)<IBoxFirstProps>`
-    margin: 0 5px 0 0;
+    margin: 0 0.3rem 0 0;
     cursor: ${(props) => (props.backIsEnabled ? 'pointer' : undefined)};
     color: ${(props) => (props.backIsEnabled ? undefined : theme.colors.grayLight)};
 
@@ -51,7 +51,7 @@ export const BoxPrevious = styled(Box)<IBoxFirstProps>`
 `
 
 export const BoxNext = styled(Box)<IBoxLastProps>`
-    margin: 0 0 0 5px;
+    margin: 0 0 0 0.3rem;
     cursor: ${(props) => (props.nextIsEnabled ? 'pointer' : undefined)};
     color: ${(props) => (props.nextIsEnabled ? undefined : theme.colors.grayLight)};
 

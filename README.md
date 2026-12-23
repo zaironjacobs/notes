@@ -1,44 +1,86 @@
 # Notes
 
-<div>
-    <img alt="notes" src="https://i.imgur.com/rkZMf9G.png" width="85%">
-    <br/>
-    <br/>
-    <img alt="notes" src="https://i.imgur.com/qt9pl8b.png" width="85%">
-</div>
+A simple notes web application built with Next.js.
 
-## Dependencies
+## 1. Environment variables
 
-- [Node.js >= 14](https://nodejs.org)
-- [MySQL](https://dev.mysql.com/downloads/installer/)
+**General**
 
-## Usage
+- `IRON_SESSION_PASSWORD=` iron-session cookie password.
 
-Copy the file .env.local.example to .env.local and fill in the environment variables.
-Example:
+**MySQL**
 
-```
-MYSQL_HOST=localhost
-MYSQL_DATABASE=notes
-MYSQL_USERNAME=username
-MYSQL_PASSWORD=password
-MYSQL_PORT=3306
-NEXT_PUBLIC_API_URL=http://localhost:3000/api
-SECRET=1234567890
-NEXT_PUBLIC_DEMO_EMAIL=demo@example.com
-NEXT_PUBLIC_DEMO_PASSWORD=123QWE,./
+- `MYSQL_HOST=` MySQL host.
+- `MYSQL_DATABASE=` MySQL database.
+- `MYSQL_USERNAME=` MySQL username.
+- `MYSQL_PASSWORD=` MySQL password.
+
+**Development**
+
+- `ALLOWED_DEV_ORIGINS=` Comma separated list of origins.
+
+## 2. How to install
+
+### 2.1 Clone repo
+
+```bash
+git clone https://github.com/zaironjacobs/notes
 ```
 
-## Install
+### 2.2 Environment variables
+
+Copy the example and fill in the environment variables:
+
+```bash
+cp .env.local.example .env.local
+```
+
+### 2.3 Install Node.js
+
+[Node.js](https://nodejs.org/en/download)
+
+### 2.4 Install MySQL
+
+[MySQL](https://www.mysql.com)
+
+### 2.5 Install application
 
 ```bash
 npm install
+```
+
+### 2.6 Run migration
+
+```bash
 npm run migrate
+```
+
+### 2.7 Create build
+
+```bash
 npm run build
 ```
 
-## Run
+### 2.8 Run application
 
-```console
-npm run start -- -p [PORT_NUMBER]
+```bash
+npm run start
 ```
+
+## 3. Screenshots
+
+### Login
+
+<img alt="notes" src="https://i.imgur.com/K3b81Wu.png">
+
+### Sign Up
+
+<img alt="notes" src="https://i.imgur.com/s8ohjgn.png">
+
+### My Notes
+
+<img alt="notes" src="https://i.imgur.com/5bufQyx.png">
+
+### Note
+
+<img alt="notes" src="https://i.imgur.com/I5bIY8s.png">

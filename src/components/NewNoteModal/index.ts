@@ -1,1 +1,1 @@
-export { NewNoteModal } from './NewNoteModal'
+export { NewNoteModal } from '@/components/NewNoteModal/NewNoteModal'
