@@ -14,6 +14,7 @@ A simple notes web application built with Next.js.
 - `MYSQL_DATABASE=` MySQL database.
 - `MYSQL_USERNAME=` MySQL username.
 - `MYSQL_PASSWORD=` MySQL password.
+- `MYSQL_ALLOW_PUBLIC_KEY_RETRIEVAL=` MySQL allow public key retrieval - optional, defaults to false. 
 
 **Development**
 
