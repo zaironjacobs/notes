@@ -1,7 +1,8 @@
 import axios, { AxiosResponse } from 'axios'
 import { INote, INoteCount, INoteCreate, INoteUpdate } from '@/interfaces/api/note'
+import { API_V1_PREFIX } from '@/constants'
 
-const url = '/api/notes'
+const url = `${API_V1_PREFIX}/notes`
 
 /**
  * Get a note.

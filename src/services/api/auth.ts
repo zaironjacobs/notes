@@ -1,7 +1,8 @@
 import axios, { AxiosResponse } from 'axios'
 import { IUser, IUserCreate } from '@/interfaces/api/user'
+import { API_V1_PREFIX } from '@/constants'
 
-const url = '/api/auth'
+const url = `${API_V1_PREFIX}/auth`
 
 /**
  * Sign-Up.

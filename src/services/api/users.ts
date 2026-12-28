@@ -1,7 +1,8 @@
 import axios, { AxiosResponse } from 'axios'
 import { IUser } from '@/interfaces/api/user'
+import { API_V1_PREFIX } from '@/constants'
 
-const url = '/api/users/me'
+const url = `${API_V1_PREFIX}/users/me`
 
 /**
  * Get user.
