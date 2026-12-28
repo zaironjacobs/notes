@@ -36,3 +36,16 @@ export async function getDbUserByEmail({ email }: { email: string }) {
 
     return rows[0]
 }
+
+export async function deleteDbUser({ userId }: { userId: number }) {
+    const rows = await executeQuery<{ affectedRows: number }>({
+        sql: `
+            DELETE
+            FROM users
+            WHERE id = ?;
+        `,
+        params: [userId],
+    })
+
+    return rows.affectedRows
+}

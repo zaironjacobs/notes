@@ -3,7 +3,7 @@ import { getSession } from '@/libs/session'
 import { NextRequest } from 'next/server'
 import { IUserLogin } from '@/interfaces/api/user'
 import { internalServerErrorResponse, loginFailedResponse, okCreatedResponseWithObj } from '@/utils/responses'
-import { getDbUserByEmail } from '@/services/db/user'
+import { getDbUserByEmail } from '@/services/db/users'
 
 export async function POST(request: NextRequest) {
     const userLogin: IUserLogin = await request.json()
@@ -24,7 +24,7 @@ export async function POST(request: NextRequest) {
         }
         await session.save()
 
-        console.log(`User ${session.user.email}::${session.user.id} logged in successfully`)
+        console.log(`User id::${session.user.id} logged in successfully`)
 
         return okCreatedResponseWithObj(session.user)
     } catch (error) {

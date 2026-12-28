@@ -19,7 +19,7 @@ import {
 } from '@/page-components/NotesPage/NotesPageStyled'
 import React, { ChangeEvent, useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { createNote, deleteNote, getNotes, getNotesCount } from '@/services/api/note'
+import { createNote, deleteNote, getNotes, getNotesCount } from '@/services/api/notes'
 import { Pagination } from '@/components/Pagination/Pagination'
 import { NewNoteModal } from '@/components/NewNoteModal'
 import { INote, INoteCreate } from '@/interfaces/api/note'

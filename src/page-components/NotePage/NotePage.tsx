@@ -21,7 +21,7 @@ import { ConfirmationModal } from '@/components/ConfirmationModal/ConfirmationMo
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faCheck, faCircleLeft, faEdit, faTrash } from '@fortawesome/free-solid-svg-icons'
 import { useMutation, useQuery } from '@tanstack/react-query'
-import { deleteNote, getNote, updateNote } from '@/services/api/note'
+import { deleteNote, getNote, updateNote } from '@/services/api/notes'
 import * as yup from 'yup'
 import { useForm, useWatch } from 'react-hook-form'
 import { yupResolver } from '@hookform/resolvers/yup'

@@ -1,4 +1,4 @@
-import { getNotesCountByUserId } from '@/services/db/note'
+import { getNotesCountByUserId } from '@/services/db/notes'
 import { internalServerErrorResponse, okResponseWithObj } from '@/utils/responses'
 import { withAuth } from '@/helpers/server'
 

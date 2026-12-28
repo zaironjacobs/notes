@@ -1,6 +1,6 @@
 import { hash } from 'bcrypt'
 import { NextRequest } from 'next/server'
-import { createDbUser, getDbUser } from '@/services/db/user'
+import { createDbUser, getDbUser } from '@/services/db/users'
 import { internalServerErrorResponse, okCreatedResponseWithObj } from '@/utils/responses'
 import { IUser, IUserCreate } from '@/interfaces/api/user'
 import { IDBUserCreate } from '@/interfaces/db/user'
@@ -29,7 +29,7 @@ export async function POST(request: NextRequest) {
             email: dbUser.email,
         }
 
-        console.log(`User ${user.email}::${user.id} created successfully`)
+        console.log(`User id::${user.id} created successfully`)
 
         return okCreatedResponseWithObj(user)
     } catch (error) {

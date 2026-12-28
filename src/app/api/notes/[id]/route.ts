@@ -1,5 +1,5 @@
 import { INote, INoteUpdate } from '@/interfaces/api/note'
-import { deleteDbNote, getDbNote, updateDbNote } from '@/services/db/note'
+import { deleteDbNote, getDbNote, updateDbNote } from '@/services/db/notes'
 import { withAuth } from '@/helpers/server'
 import { internalServerErrorResponse, noteNotFoundResponse, okResponse, okResponseWithObj } from '@/utils/responses'
 
