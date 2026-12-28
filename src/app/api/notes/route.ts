@@ -4,7 +4,7 @@ import { withAuth } from '@/helpers/server'
 import { createDbNote, getDbNote, getDbNotes } from '@/services/db/note'
 import { IDBNoteCreate } from '@/interfaces/db/note'
 
-export const POST = withAuth(async ({ request, user }) => {
+export const POST = withAuth(async (request, { user }) => {
     const noteCreate: INoteCreate = await request.json()
     const dbNoteCreate: IDBNoteCreate = {
         name: noteCreate.name,
@@ -32,7 +32,7 @@ export const POST = withAuth(async ({ request, user }) => {
     }
 })
 
-export const GET = withAuth(async ({ request, user }) => {
+export const GET = withAuth(async (request, { user }) => {
     const searchParams = request.nextUrl.searchParams
     const page = parseInt(String(searchParams.get('page'))) || 0
     const limit = parseInt(String(searchParams.get('limit'))) || 0

@@ -1,18 +1,18 @@
 import { getSession } from '@/libs/session'
 import { NextRequest } from 'next/server'
 import { userNotAuthenticatedResponse } from '@/utils/responses'
-import { TNextContext, TNextHandlerWithAuth } from '@/types'
+import { AuthenticatedHandler, NextContext } from '@/types'
 
-/**
- * With auth.
- */
-export function withAuth(handler: TNextHandlerWithAuth) {
-    return async (request: NextRequest, context: TNextContext) => {
+export function withAuth(handler: AuthenticatedHandler) {
+    return async (request: NextRequest, context: NextContext) => {
         const user = (await getSession()).user
-        if (user) {
-            return handler({ request, user, context })
-        } else {
+        if (!user) {
             return userNotAuthenticatedResponse()
         }
+
+        return handler(request, {
+            ...context,
+            user,
+        })
     }
 }

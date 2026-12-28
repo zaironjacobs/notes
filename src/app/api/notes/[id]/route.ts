@@ -1,13 +1,14 @@
 import { INote, INoteUpdate } from '@/interfaces/api/note'
 import { deleteDbNote, getDbNote, updateDbNote } from '@/services/db/note'
 import { withAuth } from '@/helpers/server'
-import { internalServerErrorResponse, okResponse, okResponseWithObj } from '@/utils/responses'
+import { internalServerErrorResponse, noteNotFoundResponse, okResponse, okResponseWithObj } from '@/utils/responses'
 
-export const GET = withAuth(async ({ user, context }) => {
-    const noteId = Number((await context.params).id)
+export const GET = withAuth(async (_request, { params, user }) => {
+    const noteId = Number((await params).id)
 
     try {
         const dbNote = await getDbNote({ userId: user.id, noteId, includeContent: true })
+        if (!dbNote) return noteNotFoundResponse()
         const note: INote = {
             id: dbNote.id,
             name: dbNote.name,
@@ -22,8 +23,8 @@ export const GET = withAuth(async ({ user, context }) => {
     }
 })
 
-export const PUT = withAuth(async ({ request, user, context }) => {
-    const noteId = Number((await context.params).id)
+export const PUT = withAuth(async (request, { params, user }) => {
+    const noteId = Number((await params).id)
 
     try {
         const noteUpdate: INoteUpdate = await request.json()
@@ -31,7 +32,7 @@ export const PUT = withAuth(async ({ request, user, context }) => {
         if (affectedRows !== 1) return internalServerErrorResponse()
 
         const dbNote = await getDbNote({ userId: user.id, noteId, includeContent: true })
-
+        if (!dbNote) return noteNotFoundResponse()
         const note: INote = {
             id: dbNote.id,
             name: dbNote.name,
@@ -48,10 +49,13 @@ export const PUT = withAuth(async ({ request, user, context }) => {
     }
 })
 
-export const DELETE = withAuth(async ({ user, context }) => {
-    const noteId = Number((await context.params).id)
+export const DELETE = withAuth(async (_request, { params, user }) => {
+    const noteId = Number((await params).id)
 
     try {
+        const dbNote = await getDbNote({ userId: user.id, noteId, includeContent: false })
+        if (!dbNote) return noteNotFoundResponse()
+
         const affectedRows = await deleteDbNote({ userId: user.id, noteId })
         if (affectedRows !== 1) return internalServerErrorResponse()
 

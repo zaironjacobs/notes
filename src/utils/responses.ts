@@ -23,3 +23,7 @@ export function okResponseWithObj(obj: object) {
 export function okCreatedResponseWithObj(obj: object) {
     return NextResponse.json(obj, { status: 201 })
 }
+
+export function noteNotFoundResponse() {
+    return NextResponse.json({ detail: 'Note not found' }, { status: 404 })
+}

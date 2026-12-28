@@ -1,10 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { IUser } from '@/interfaces/api/user'
 
-export type TNextContext = { params: Promise<{ id: string }> }
+export type NextContext = { params: Promise<Record<string, string>> }
 
-export type TNextHandlerWithAuth = (params: {
-    request: NextRequest
-    user: IUser
-    context: TNextContext
-}) => Promise<NextResponse>
+export type AuthenticatedHandler = (
+    request: NextRequest,
+    context: NextContext & { user: IUser }
+) => Promise<NextResponse | Response>
