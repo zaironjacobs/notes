@@ -5,11 +5,17 @@ import mysql from 'mysql2/promise'
 const envPath = path.resolve(process.cwd(), '.env.local')
 dotenv.config({ path: envPath, quiet: true })
 
+let allowPublicKeyRetrieval = false
+if (process.env.MYSQL_ALLOW_PUBLIC_KEY_RETRIEVAL) {
+    allowPublicKeyRetrieval = process.env.MYSQL_ALLOW_PUBLIC_KEY_RETRIEVAL.toLowerCase() === 'true'
+}
+
 const conn = await mysql.createConnection({
     host: process.env.MYSQL_HOST,
     database: process.env.MYSQL_DATABASE,
     user: process.env.MYSQL_USERNAME,
     password: process.env.MYSQL_PASSWORD,
+    allowPublicKeyRetrieval,
 })
 
 export async function executeQuery(sql, params) {
