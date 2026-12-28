@@ -1,23 +1,13 @@
 import { INote, INoteUpdate } from '@/interfaces/api/note'
-import { NextRequest } from 'next/server'
 import { deleteDbNote, getDbNote, updateDbNote } from '@/services/db/note'
-import { getUserFromSession } from '@/utils'
-import {
-    internalServerErrorResponse,
-    okResponse,
-    okResponseWithObj,
-    userNotAuthenticatedResponse,
-} from '@/utils/responses'
+import { withAuth } from '@/helpers'
+import { internalServerErrorResponse, okResponse, okResponseWithObj } from '@/utils/responses'
 
-export async function GET(_request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
-    const user = await getUserFromSession()
-    if (!user) return userNotAuthenticatedResponse()
-
-    const noteId = Number((await params).id)
+export const GET = withAuth(async ({ user, context }) => {
+    const noteId = Number((await context.params).id)
 
     try {
         const dbNote = await getDbNote({ userId: user.id, noteId, includeContent: true })
-
         const note: INote = {
             id: dbNote.id,
             name: dbNote.name,
@@ -30,13 +20,10 @@ export async function GET(_request: NextRequest, { params }: { params: Promise<{
         console.error(error)
         return internalServerErrorResponse()
     }
-}
+})
 
-export async function PUT(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
-    const user = await getUserFromSession()
-    if (!user) return userNotAuthenticatedResponse()
-
-    const noteId = Number((await params).id)
+export const PUT = withAuth(async ({ request, user, context }) => {
+    const noteId = Number((await context.params).id)
 
     try {
         const noteUpdate: INoteUpdate = await request.json()
@@ -59,13 +46,10 @@ export async function PUT(request: NextRequest, { params }: { params: Promise<{ 
         console.error(error)
         return internalServerErrorResponse()
     }
-}
+})
 
-export async function DELETE(_request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
-    const user = await getUserFromSession()
-    if (!user) return userNotAuthenticatedResponse()
-
-    const noteId = Number((await params).id)
+export const DELETE = withAuth(async ({ user, context }) => {
+    const noteId = Number((await context.params).id)
 
     try {
         const affectedRows = await deleteDbNote({ userId: user.id, noteId })
@@ -78,4 +62,4 @@ export async function DELETE(_request: NextRequest, { params }: { params: Promis
         console.error(error)
         return internalServerErrorResponse()
     }
-}
+})

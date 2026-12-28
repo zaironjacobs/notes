@@ -1,11 +1,8 @@
 import { getNotesCountByUserId } from '@/services/db/note'
-import { internalServerErrorResponse, okResponseWithObj, userNotAuthenticatedResponse } from '@/utils/responses'
-import { getUserFromSession } from '@/utils'
+import { internalServerErrorResponse, okResponseWithObj } from '@/utils/responses'
+import { withAuth } from '@/helpers'
 
-export async function GET() {
-    const user = await getUserFromSession()
-    if (!user) return userNotAuthenticatedResponse()
-
+export const GET = withAuth(async ({ user }) => {
     try {
         const count = await getNotesCountByUserId({ userId: user.id })
 
@@ -14,4 +11,4 @@ export async function GET() {
         console.error(error)
         return internalServerErrorResponse()
     }
-}
+})

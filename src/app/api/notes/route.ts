@@ -1,19 +1,10 @@
 import { INote, INoteCreate } from '@/interfaces/api/note'
-import { NextRequest } from 'next/server'
-import {
-    internalServerErrorResponse,
-    okCreatedResponseWithObj,
-    okResponseWithObj,
-    userNotAuthenticatedResponse,
-} from '@/utils/responses'
-import { getUserFromSession } from '@/utils'
+import { internalServerErrorResponse, okCreatedResponseWithObj, okResponseWithObj } from '@/utils/responses'
+import { withAuth } from '@/helpers'
 import { createDbNote, getDbNote, getDbNotes } from '@/services/db/note'
 import { IDBNoteCreate } from '@/interfaces/db/note'
 
-export async function POST(request: Request) {
-    const user = await getUserFromSession()
-    if (!user) return userNotAuthenticatedResponse()
-
+export const POST = withAuth(async ({ request, user }) => {
     const noteCreate: INoteCreate = await request.json()
     const dbNoteCreate: IDBNoteCreate = {
         name: noteCreate.name,
@@ -39,12 +30,9 @@ export async function POST(request: Request) {
         console.error(error)
         return internalServerErrorResponse()
     }
-}
+})
 
-export async function GET(request: NextRequest) {
-    const user = await getUserFromSession()
-    if (!user) return userNotAuthenticatedResponse()
-
+export const GET = withAuth(async ({ request, user }) => {
     const searchParams = request.nextUrl.searchParams
     const page = parseInt(String(searchParams.get('page'))) || 0
     const limit = parseInt(String(searchParams.get('limit'))) || 0
@@ -69,4 +57,4 @@ export async function GET(request: NextRequest) {
         console.error(error)
         return internalServerErrorResponse()
     }
-}
+})
