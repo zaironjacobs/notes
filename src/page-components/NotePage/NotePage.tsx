@@ -26,9 +26,10 @@ import * as yup from 'yup'
 import { useForm, useWatch } from 'react-hook-form'
 import { yupResolver } from '@hookform/resolvers/yup'
 import { useUser } from '@/providers/user'
-import { useParams, useRouter, useSearchParams } from 'next/navigation'
+import { useParams, usePathname, useRouter, useSearchParams } from 'next/navigation'
 import { Path } from '@/constants/path'
 import { MAX_NOTE_CONTENT, MAX_NOTE_NAME_LENGTH } from '@/constants'
+import { removeQueryParamFromUrl } from '@/helpers/client'
 
 const schema = yup.object({
     name: yup.string().max(MAX_NOTE_NAME_LENGTH).required('Required'),
@@ -44,6 +45,7 @@ export const NotePage = () => {
     const [editMode, setEditMode] = useState<boolean>(searchParams.get('edit')?.toLowerCase() === 'true' || false)
     const { user } = useUser()
     const form = useForm({ resolver: yupResolver(schema) })
+    const pathname = usePathname()
 
     const noteQuery = useQuery<INote>({
         queryKey: ['note', noteId, user?.id],
@@ -88,6 +90,8 @@ export const NotePage = () => {
                 content: form.getValues('content') || '',
             }
             noteUpdateMutation.mutate(noteUpdate)
+            const newUrl = removeQueryParamFromUrl({ queryParam: 'edit', searchParams, pathname })
+            router.replace(newUrl, { scroll: false })
         }
     }
 

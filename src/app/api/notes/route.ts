@@ -1,6 +1,6 @@
 import { INote, INoteCreate } from '@/interfaces/api/note'
 import { internalServerErrorResponse, okCreatedResponseWithObj, okResponseWithObj } from '@/utils/responses'
-import { withAuth } from '@/helpers'
+import { withAuth } from '@/helpers/server'
 import { createDbNote, getDbNote, getDbNotes } from '@/services/db/note'
 import { IDBNoteCreate } from '@/interfaces/db/note'
 
@@ -23,7 +23,7 @@ export const POST = withAuth(async ({ request, user }) => {
             isChecked: false,
         }
 
-        console.log(`Note ${note.id} created successfully`)
+        console.log(`Note id::${note.id} created successfully`)
 
         return okCreatedResponseWithObj(note)
     } catch (error) {

@@ -1,6 +1,6 @@
 import { getNotesCountByUserId } from '@/services/db/note'
 import { internalServerErrorResponse, okResponseWithObj } from '@/utils/responses'
-import { withAuth } from '@/helpers'
+import { withAuth } from '@/helpers/server'
 
 export const GET = withAuth(async ({ user }) => {
     try {

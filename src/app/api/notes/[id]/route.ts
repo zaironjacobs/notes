@@ -1,6 +1,6 @@
 import { INote, INoteUpdate } from '@/interfaces/api/note'
 import { deleteDbNote, getDbNote, updateDbNote } from '@/services/db/note'
-import { withAuth } from '@/helpers'
+import { withAuth } from '@/helpers/server'
 import { internalServerErrorResponse, okResponse, okResponseWithObj } from '@/utils/responses'
 
 export const GET = withAuth(async ({ user, context }) => {
